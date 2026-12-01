@@ -20,5 +20,5 @@ jobs:
           node-version: 22
       - name: Check contract files
         run: npm run check:contracts
-      - name: Run tests
-        run: npm test
+      - name: Run tests with native Node.js coverage
+        run: npm run test:coverage
