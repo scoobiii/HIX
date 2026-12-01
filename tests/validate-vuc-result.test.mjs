@@ -42,3 +42,48 @@ test('rejects an unknown contract version', () => {
   const result = validPass(); result.contractVersion = '2.0.0';
   assert.ok(validateVucResult(result).errors.includes('unsupported-contract-version'));
 });
+
+test('accepts RFC3339 timestamps with an explicit numeric offset', () => {
+  const result = validPass(); result.executedAt = '2026-11-30T09:00:00-03:00';
+  assert.equal(validateVucResult(result).valid, true);
+});
+
+test('rejects non-RFC3339 timestamps that Date.parse would otherwise accept', () => {
+  const result = validPass(); result.executedAt = 'November 30, 2026 12:00:00';
+  assert.ok(validateVucResult(result).errors.includes('valid-execution-time-required'));
+});
+
+test('rejects impossible calendar dates', () => {
+  const result = validPass(); result.executedAt = '2026-02-30T12:00:00Z';
+  assert.ok(validateVucResult(result).errors.includes('valid-execution-time-required'));
+});
+
+test('rejects malformed check entries and optional evidence hashes', () => {
+  const result = validPass();
+  result.checks = [null];
+  const checked = validateVucResult(result);
+  assert.ok(checked.errors.includes('check-0-must-be-an-object'));
+  assert.ok(checked.errors.includes('pass-requires-all-checks-pass'));
+});
+
+test('rejects malformed evidence entries and media types', () => {
+  const result = validPass();
+  result.evidence = [{ uri: 'artifact://mesh', sha256: hash, mediaType: '  ' }, []];
+  const checked = validateVucResult(result);
+  assert.ok(checked.errors.includes('evidence-0-invalid-media-type'));
+  assert.ok(checked.errors.includes('evidence-1-must-be-an-object'));
+});
+
+test('rejects arrays as check and evidence records', () => {
+  const result = validPass();
+  result.checks = [[]];
+  result.evidence = [[]];
+  const checked = validateVucResult(result);
+  assert.ok(checked.errors.includes('check-0-must-be-an-object'));
+  assert.ok(checked.errors.includes('evidence-0-must-be-an-object'));
+});
+
+test('rejects malformed optional per-check evidence hashes', () => {
+  const result = validPass(); result.checks[0].evidenceSha256 = 'bad';
+  assert.ok(validateVucResult(result).errors.includes('check-0-invalid-evidence-sha256'));
+});
