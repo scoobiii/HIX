@@ -1,0 +1,24 @@
+{
+  "contractVersion": "1.0.0",
+  "providers": [
+    {
+      "providerId": "qwen-local",
+      "protocol": "openai-chat-completions",
+      "baseUrl": "http://127.0.0.1:11435/v1",
+      "model": "qwen2.5-coder:0.5b",
+      "capabilities": [
+        "chat"
+      ],
+      "maxContextTokens": 1024,
+      "timeoutMs": 120000,
+      "healthPath": "/health",
+      "enabled": false
+    }
+  ],
+  "notes": [
+    "Example only; disabled by default.",
+    "Adjust baseUrl to the Debian-side llama-server endpoint exposed to HIX.",
+    "The model is configured for text/chat only; tool calling and structured output remain unavailable until tested against the real endpoint.",
+    "Do not add API keys or other secrets to this file."
+  ]
+}

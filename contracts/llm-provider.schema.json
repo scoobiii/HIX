@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/scoobiii/HIX/contracts/llm-provider.schema.json",
+  "title": "HIX LLM Provider Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "providerId",
+    "protocol",
+    "baseUrl",
+    "model",
+    "capabilities",
+    "maxContextTokens",
+    "timeoutMs"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "providerId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "protocol": {
+      "enum": [
+        "openai-chat-completions",
+        "openai-responses",
+        "gemini-generate-content",
+        "anthropic-messages"
+      ]
+    },
+    "baseUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "secretRef": {
+      "type": "string",
+      "pattern": "^(env|secret)://[A-Za-z0-9_./-]+$"
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "chat",
+          "tools",
+          "structured-output",
+          "streaming",
+          "vision",
+          "embeddings"
+        ]
+      }
+    },
+    "maxContextTokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 600000
+    },
+    "healthPath": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
