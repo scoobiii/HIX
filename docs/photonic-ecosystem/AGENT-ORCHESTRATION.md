@@ -1,6 +1,6 @@
 # HIX — orquestração governada do ecossistema fotônico
 
-**Revisão:** 1.0 · **Estado:** contrato arquitetural/documental; não declara runtime completo ou integrações externas executadas.  
+**Revisão:** 1.0 · **Estado:** contrato arquitetural/documental; não declara runtime completo ou integrações externas executadas.
 **Identidade:** HIX = Harness = Harness ParametrIX. ParametrIX incorpora HIX; VUC e OIX mantêm seus próprios domínios.
 
 ## 1. Objetivo
