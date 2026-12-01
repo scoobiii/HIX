@@ -11,6 +11,25 @@ const validPass = () => ({
   evidence: [{ uri: 'artifact://mesh-report.json', sha256: hash, mediaType: 'application/json' }]
 });
 
+test('rejects non-object result envelopes before reading fields', () => {
+  for (const value of [null, [], 'not-an-object']) {
+    const checked = validateVucResult(value);
+    assert.equal(checked.valid, false);
+    assert.equal(checked.status, 'UNVERIFIED');
+    assert.deepEqual(checked.errors, ['result-must-be-an-object']);
+  }
+});
+
+test('rejects missing or non-VUC engine identity', () => {
+  for (const engine of [null, [], { name: 'OTHER', version: '1.0.0' }, { name: 'VUC', version: '  ' }]) {
+    const result = validPass();
+    result.engine = engine;
+    const checked = validateVucResult(result);
+    assert.equal(checked.valid, false);
+    assert.ok(checked.errors.includes('vuc-engine-identity-required'));
+  }
+});
+
 test('accepts PASS only with executed checks and evidence', () => {
   assert.deepEqual(validateVucResult(validPass()), { valid: true, status: 'PASS', errors: [] });
 });
