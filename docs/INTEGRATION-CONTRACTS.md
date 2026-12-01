@@ -45,3 +45,15 @@ A integração poderá usar API HTTP ou MCP conforme capability publicada pelo V
 3. Teste real API/MCP contra VUC (não fixture) em workflow separado.
 4. Teste de integração ParametrIX → HIX → VUC.
 5. CI independente do VUC permanece obrigatório e não pode ser substituído por teste do HIX.
+
+
+## Domínios externos e propriedade de referências
+
+HIX é um runtime de Harness genérico integrado ao ParametrIX. Não deve incorporar regras específicas de fotônica nem tratar referências científicas como ferramentas executáveis.
+
+- OIX publica e versiona capacidades e referências do domínio óptico/fotônico.
+- VUC valida contratos e evidências sem depender do HIX.
+- ParametrIX integra HIX e expõe os fluxos de engenharia.
+- HIX encaminha tarefas fotônicas ao OIX por contrato público versionado.
+
+Referência: [HIX domain ownership and external photonics references](./REFERENCES-AND-DOMAIN-OWNERSHIP.md) · [OIX TFLN reference catalog](https://github.com/scoobiii/oix/blob/main/docs/research/TFLN-REFERENCE-CATALOG.md).
