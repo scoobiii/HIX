@@ -4,7 +4,7 @@
  */
 const SHA256 = /^[a-f0-9]{64}$/;
 const RFC3339 =
-  /^(\\d{4})-(\\d{2})-(\\d{2})T([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$/;
+  /^(\d{4})-(\d{2})-(\d{2})T([01]\d|2[0-3]):([0-5]\d):([0-5]\d)(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/;
 
 function isValidDateTime(value) {
   if (typeof value !== 'string') return false;
@@ -45,26 +45,26 @@ export function validateVucResult(result) {
   if (Array.isArray(result.checks)) {
     for (const [i, check] of result.checks.entries()) {
       if (!isRecord(check)) {
-        errors.push(`check-${i}-must-be-an-object`);
+        errors.push('check-' + i + '-must-be-an-object');
         continue;
       }
-      if (typeof check.id !== 'string' || !check.id.trim()) errors.push(`check-${i}-id-required`);
-      if (!['PASS', 'FAIL', 'UNVERIFIED'].includes(check.status)) errors.push(`check-${i}-invalid-status`);
+      if (typeof check.id !== 'string' || !check.id.trim()) errors.push('check-' + i + '-id-required');
+      if (!['PASS', 'FAIL', 'UNVERIFIED'].includes(check.status)) errors.push('check-' + i + '-invalid-status');
       if (check.evidenceSha256 !== undefined && !SHA256.test(check.evidenceSha256)) {
-        errors.push(`check-${i}-invalid-evidence-sha256`);
+        errors.push('check-' + i + '-invalid-evidence-sha256');
       }
     }
   }
   if (Array.isArray(result.evidence)) {
     for (const [i, item] of result.evidence.entries()) {
       if (!isRecord(item)) {
-        errors.push(`evidence-${i}-must-be-an-object`);
+        errors.push('evidence-' + i + '-must-be-an-object');
         continue;
       }
-      if (typeof item.uri !== 'string' || !item.uri.trim()) errors.push(`evidence-${i}-uri-required`);
-      if (!SHA256.test(item.sha256 ?? '')) errors.push(`evidence-${i}-invalid-sha256`);
+      if (typeof item.uri !== 'string' || !item.uri.trim()) errors.push('evidence-' + i + '-uri-required');
+      if (!SHA256.test(item.sha256 ?? '')) errors.push('evidence-' + i + '-invalid-sha256');
       if (item.mediaType !== undefined && (typeof item.mediaType !== 'string' || !item.mediaType.trim())) {
-        errors.push(`evidence-${i}-invalid-media-type`);
+        errors.push('evidence-' + i + '-invalid-media-type');
       }
     }
   }
