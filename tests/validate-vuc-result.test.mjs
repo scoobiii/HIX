@@ -42,6 +42,14 @@ test('downgrades PASS without execution to UNVERIFIED', () => {
   assert.ok(checked.errors.includes('pass-requires-real-execution'));
 });
 
+test('downgrades FAIL without checks to UNVERIFIED', () => {
+  const result = validPass(); result.status = 'FAIL'; result.checks = [];
+  const checked = validateVucResult(result);
+  assert.equal(checked.valid, false);
+  assert.equal(checked.status, 'UNVERIFIED');
+  assert.ok(checked.errors.includes('fail-requires-checks'));
+});
+
 test('rejects PASS with any non-PASS check', () => {
   const result = validPass(); result.checks[0].status = 'UNVERIFIED';
   assert.ok(validateVucResult(result).errors.includes('pass-requires-all-checks-pass'));

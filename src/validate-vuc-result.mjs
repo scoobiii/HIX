@@ -77,7 +77,10 @@ export function validateVucResult(result) {
     }
     if (!Array.isArray(result.evidence) || result.evidence.length === 0) errors.push('pass-requires-evidence');
   }
-  if (result.status === 'FAIL' && result.executed !== true) errors.push('fail-requires-execution');
+  if (result.status === 'FAIL') {
+    if (result.executed !== true) errors.push('fail-requires-execution');
+    if (!Array.isArray(result.checks) || result.checks.length === 0) errors.push('fail-requires-checks');
+  }
   const valid = errors.length === 0;
   return { valid, status: valid ? result.status : 'UNVERIFIED', errors };
 }
