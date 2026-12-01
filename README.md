@@ -25,4 +25,4 @@ Este repositório estava vazio. O primeiro ciclo estabelece contratos, gates e i
 5. API/MCP sob demanda e CI obrigatório usam contratos e versões compatíveis.
 6. Nenhum segredo, token ou chave de provedor é armazenado em código, fixtures ou logs.
 
-Consulte `docs/ARCHITECTURE.md` e `docs/INTEGRATION-CONTRACTS.md` após a primeira PR de fundação.
+Consulte `docs/ARCHITECTURE.md`, `docs/INTEGRATION-CONTRACTS.md` e `docs/REFERENCES-AND-DOMAIN-OWNERSHIP.md`. Para literatura de fotônica, HIX encaminha ao catálogo mantido pelo OIX; HIX não é proprietário de PDKs, receitas de processo ou resultados experimentais.
