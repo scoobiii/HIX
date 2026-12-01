@@ -12,9 +12,9 @@ Este repositório é a fonte versionada para a evolução do Harness, seus adapt
 - **ParametrIX:** HMI e plataforma de engenharia que incorpora o HIX.
 - **VUC:** projeto independente, dono do motor de validação, CLI/API/MCP e CI de verificação.
 
-## Estado inicial
+## Estado de implementação
 
-Este repositório estava vazio. O primeiro ciclo estabelece contratos, gates e integração verificável. O código-fonte completo do runtime customizado ainda precisa ser importado do checkout de origem; esta inicialização não afirma que o runtime já foi migrado.
+A fundação versionada de contratos, schemas, validação fail-closed, documentação e CI foi incorporada. O runtime customizado completo ainda precisa ser importado do checkout de origem; esta documentação não afirma migração do runtime, adapters reais ou integração end-to-end.
 
 ## Princípios obrigatórios
 
@@ -25,4 +25,4 @@ Este repositório estava vazio. O primeiro ciclo estabelece contratos, gates e i
 5. API/MCP sob demanda e CI obrigatório usam contratos e versões compatíveis.
 6. Nenhum segredo, token ou chave de provedor é armazenado em código, fixtures ou logs.
 
-Consulte `docs/ARCHITECTURE.md`, `docs/INTEGRATION-CONTRACTS.md` e `docs/REFERENCES-AND-DOMAIN-OWNERSHIP.md`. Para literatura de fotônica, HIX encaminha ao catálogo mantido pelo OIX; HIX não é proprietário de PDKs, receitas de processo ou resultados experimentais.
+Consulte `docs/photonic-ecosystem/AGENT-ORCHESTRATION.md`, `docs/ARCHITECTURE.md`, `docs/INTEGRATION-CONTRACTS.md` e `docs/REFERENCES-AND-DOMAIN-OWNERSHIP.md`. Para literatura de fotônica, HIX encaminha ao catálogo mantido pelo OIX; HIX não é proprietário de PDKs, receitas de processo ou resultados experimentais.
