@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "HIX-GT-NG-001",
+  "example_id": "GT-NG-INDUSTRIAL-001",
+  "orchestrator": "HIX",
+  "platform_owner": "ParametrIX",
+  "verification_owner": "VUC",
+  "jobs": [
+    {"id":"cycle","adapter":"openmdao-pycycle","needs":["python"],"evidence":"VUC-GT1"},
+    {"id":"blade-research","adapter":"nasa-pyturbo-aero","needs":["python"],"evidence":"VUC-GT1"},
+    {"id":"geometry","adapter":"freecad-cadquery","needs":["FreeCAD","gmsh"],"evidence":"VUC-GT1"},
+    {"id":"cfd","adapter":"su2-or-openfoam","needs":["solver","mesh"],"evidence":"VUC-GT1"},
+    {"id":"cam-planning","adapter":"freecad-path","needs":["geometry"],"evidence":"VUC-GT1"}
+  ],
+  "policy": {
+    "preflight_required": true,
+    "capture_tool_versions": true,
+    "capture_input_and_output_sha256": true,
+    "missing_evidence_status": "UNVERIFIED",
+    "hix_may_self_attest_vuc": false,
+    "manufacturing_release_allowed": false
+  }
+}
