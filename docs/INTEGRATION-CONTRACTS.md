@@ -34,6 +34,15 @@ Schema: `contracts/vuc-validation.schema.json`.
 
 O resultado deve conter hashes SHA-256 de entrada/saída e, quando aplicável, referências de artefatos. A assinatura criptográfica, quando exigida pelo gate, é validada pelo VUC; HIX apenas verifica o contrato e encaminha a evidência.
 
+## Observação de medição dimensional
+
+Schema: `contracts/measurement-observation.schema.json`; validador: `src/validate-measurement-observation.mjs`.
+
+- Uma observação `VERIFIED` exige identificador, fonte com URI e SHA-256, valor, unidade, método e incerteza na mesma unidade. Página e região são metadados opcionais para localizar a evidência.
+- Fontes do tipo `image` também exigem dados explícitos de escala (`unitsPerPixel`), unidade, método e referência de calibração. O contrato não extrai escala nem dimensões da imagem.
+- Sem os dados obrigatórios, a validação falha e o status resultante é `UNVERIFIED`. Um registro declarado `UNVERIFIED` não pode carregar valor ou outros campos de medição.
+- A validação verifica a estrutura e o formato declarado; não resolve a URI, recalcula o hash, confirma a origem do artefato, valida instrumento/método ou prova verdade física, fabricabilidade, segurança ou certificação.
+
 ## Transporte
 
 A integração poderá usar API HTTP ou MCP conforme capability publicada pelo VUC. O endpoint/transport não é presumido neste contrato inicial. O adaptador deve negociar versão, autenticar o principal, impor timeout e preservar o payload de evidência original.
